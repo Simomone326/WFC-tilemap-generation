@@ -1,167 +1,90 @@
 {
   "grass": {
     "file": "grass.JPEG",
-    "rotation": 0,
+    "rotations": [0],
     "weight": 1,
-    "neighbours": {
-      "N": ["grass", "EWroad", "turnNE", "turnWN", "Ts", "factory", "house", "shop"],
-      "S": ["grass", "EWroad", "turnES", "turnSW", "Tn", "factory", "house", "shop"],
-      "E": ["grass", "NSroad", "turnNE", "turnES", "Tw", "factory", "house", "shop"],
-      "W": ["grass", "NSroad", "turnSW", "turnWN", "Te", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["grass"],
+      "E": ["grass"],
+      "S": ["grass"],
+      "W": ["grass"]
     }
   },
-  "NSroad": {
+  "road": {
     "file": "road.JPEG",
-    "rotation": 90,
+    "rotations": [0, 90],
     "weight": 10,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "E": ["grass", "factory", "house", "shop"],
-      "W": ["grass", "factory", "house", "shop"]
-    }
-  },
-  "EWroad": {
-    "file": "road.JPEG",
-    "rotation": 0,
-    "weight": 10,
-    "neighbours": {
-      "N": ["grass", "factory", "house", "shop"],
-      "S": ["grass", "factory", "house", "shop"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
+    "sockets": {
+      "N": ["grass"],
+      "E": ["road"],
+      "S": ["grass"],
+      "W": ["road"]
     }
   },
   "cross": {
     "file": "cross.JPEG",
-    "rotation": 0,
+    "rotations": [0],
     "weight": 5,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
+    "sockets": {
+      "N": ["road"],
+      "E": ["road"],
+      "S": ["road"],
+      "W": ["road"]
     }
   },
-  "turnNE": {
+  "turn": {
     "file": "turn.JPEG",
-    "rotation": 0,
+    "rotations": [0, 90, 180, 270],
     "weight": 7,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "S": ["grass", "factory", "house", "shop"],
-      "W": ["grass", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["road"],
+      "E": ["road"],
+      "S": ["grass"],
+      "W": ["grass"]
     }
   },
-  "turnES": {
-    "file": "turn.JPEG",
-    "rotation": 270,
-    "weight": 7,
-    "neighbours": {
-      "N": ["grass", "factory", "house", "shop"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "W": ["grass", "factory", "house", "shop"]
-    }
-  },
-  "turnSW": {
-    "file": "turn.JPEG",
-    "rotation": 180,
-    "weight": 7,
-    "neighbours": {
-      "N": ["grass", "factory", "house", "shop"],
-      "E": ["grass", "factory", "house", "shop"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
-    }
-  },
-  "turnWN": {
-    "file": "turn.JPEG",
-    "rotation": 90,
-    "weight": 7,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "E": ["grass", "factory", "house", "shop"],
-      "S": ["grass", "factory", "house", "shop"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
-    }
-  },
-  "Tn": {
+  "tcross": {
     "file": "tcross.JPEG",
-    "rotation": 0,
+    "rotations": [0, 90, 180, 270],
     "weight": 5,
-    "neighbours": {
-      "N": ["grass", "factory", "house", "shop"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
-    }
-  },
-  "Te": {
-    "file": "tcross.JPEG",
-    "rotation": 270,
-    "weight": 5,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "E": ["grass", "factory", "house", "shop"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
-    }
-  },
-  "Ts": {
-    "file": "tcross.JPEG",
-    "rotation": 180,
-    "weight": 5,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "S": ["grass", "factory", "house", "shop"],
-      "W": ["factory", "house", "shop", "EWroad", "cross", "turnNE", "turnES", "Tn", "Ts", "Tw"]
-    }
-  },
-  "Tw": {
-    "file": "tcross.JPEG",
-    "rotation": 90,
-    "weight": 5,
-    "neighbours": {
-      "N": ["factory", "house", "shop", "NSroad", "cross", "turnES", "turnSW", "Tn", "Te", "Tw"],
-      "E": ["factory", "house", "shop", "EWroad", "cross", "turnSW", "turnWN", "Tn", "Te", "Ts"],
-      "S": ["factory", "house", "shop", "NSroad", "cross", "turnNE", "turnWN", "Te", "Ts", "Tw"],
-      "W": ["grass", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["grass"],
+      "E": ["road"],
+      "S": ["road"],
+      "W": ["road"]
     }
   },
   "factory": {
     "file": "factory.JPEG",
-    "rotation": 0,
+    "rotations": [0],
     "weight": 3,
-    "neighbours": {
-      "N": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "S": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "E": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "W": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["any"],
+      "E": ["any"],
+      "S": ["any"],
+      "W": ["any"]
     }
   },
   "house": {
     "file": "house.JPEG",
-    "rotation": 0,
+    "rotations": [0],
     "weight": 5,
-    "neighbours": {
-      "N": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "S": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "E": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "W": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["any"],
+      "E": ["any"],
+      "S": ["any"],
+      "W": ["any"]
     }
   },
   "shop": {
     "file": "shop.JPEG",
-    "rotation": 0,
+    "rotations": [0],
     "weight": 3,
-    "neighbours": {
-      "N": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "S": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "E": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"],
-      "W": ["grass", "NSroad", "EWroad", "cross", "turnNE", "turnES", "turnSW", "turnWN", "Tn", "Te", "Ts", "Tw", "factory", "house", "shop"]
+    "sockets": {
+      "N": ["any"],
+      "E": ["any"],
+      "S": ["any"],
+      "W": ["any"]
     }
   }
 }

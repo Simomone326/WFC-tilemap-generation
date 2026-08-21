@@ -10,7 +10,7 @@ class Tile():
 
 
 class Tilemap(Object):
-    def __init__(self, position, rows, cols, tile_size, base_name: str):
+    def __init__(self, position, rows, cols, tile_size, base_name: str = "base.JPEG"):
         self.rows = rows
         self.cols = cols
         self.tile_size = tile_size
