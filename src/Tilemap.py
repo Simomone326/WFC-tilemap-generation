@@ -4,9 +4,10 @@ import json
 from pathlib import Path 
 
 class Tile():
-    def __init__(self, image: Surface, name: str):
+    def __init__(self, image: Surface, name: str, sockets: dict):
         self.image = image
         self.name = name
+        self.sockets = sockets
 
 class Tilemap(Object):
     def __init__(self, position, rows, cols, tile_size, base_name: str):
@@ -31,13 +32,24 @@ class Tilemap(Object):
                 surface = image.load(str(src.parent/"assets"/"tiles"/(name_dot_jpeg)))
                 tranformed_surface = transform.scale(surface, (self.tile_size, self.tile_size))
                 tranformed_surface = transform.rotate(tranformed_surface, rotation)
-                self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, name)
+                sockets = json_dict[name]["sockets"]
+                self._rotate_socket(sockets, rotation)
+                self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, name, sockets)
 
         for row in range(self.rows):
                     temp = []
                     for col in range(self.cols):
                         temp.append(self.tiles_dict[base_name])
                     self.tiles.append(temp)
+
+    def _rotate_socket(self, sockets, degrees):
+        num = degrees/90
+        for i in range(num):
+            N = sockets[N]
+            sockets["N"] = sockets["W"]
+            sockets["W"] = sockets["S"]
+            sockets["S"] = sockets["E"]
+            sockets["E"] = N
 
     def insert_tile(self, tile_name:str, row, col):
         self.tiles[row][col] = self.tiles_dict[tile_name]

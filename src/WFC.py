@@ -20,7 +20,7 @@ class Manager():
         self.rows = rows
         self.cols = cols
         self.tilemap = tilemap
-        self.tiles_list = list(self.tiles_config.keys())
+        self.tiles_list = list(self.tilemap.tiles_dict.keys())
         self.tile_to_idx = {name: i for i, name in enumerate(self.tiles_list)}
         self.idx_to_tile = {i: name for i, name in enumerate(self.tiles_list)}
         #for efficiency, instead of a 3d array of tiles, I used a 2d array of integers, each representing a list through bitwise operations
@@ -37,7 +37,7 @@ class Manager():
         entropy = -entropy
         return [[entropy for i in range(self.cols)] for j in range(self.rows)]
 
-    def _init_neighbours(self):
+    """def _init_neighbours(self):
         #I can save the neighbours using a bitarray too: {name: Index_bitarray}
         neighbours = {}
         for name in self.tiles_config:
@@ -47,7 +47,12 @@ class Manager():
                 for neighbour in self.tiles_config[name]["neighbours"][direction]:
                     temp[direction].add(self.tile_to_idx[neighbour])
             neighbours[name] = temp
-        return neighbours
+        return neighbours"""
+
+    def _init_neighbours(self):
+        #I can save the neighbours using a bitarray too: {name: Index_bitarray}
+        
+    
 
     def collapse(self, row, col, p=True):
         integer = self.grid[row][col].integer
