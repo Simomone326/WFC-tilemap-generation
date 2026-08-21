@@ -37,7 +37,8 @@ class Tilemap(Object):
                 #{direction:set of sockets}. Sets instead of lists to use isdisjoint
                 sockets = {direction:set(json_dict[name]["sockets"][direction]) for direction in json_dict[name]["sockets"]}
                 self._rotate_socket(sockets, rotation)
-                weight = json_dict[name]["weight"]
+                #a tile with 4 rotations will appear twice as much as a tile with 2 rotations, so I normalize based on the number of rotations
+                weight = json_dict[name]["weight"]/len(json_dict[name]["rotations"])
                 self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, f"{name}_{rotation}", sockets, weight)
 
         for row in range(self.rows):
