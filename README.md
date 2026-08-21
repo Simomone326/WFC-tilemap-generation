@@ -65,13 +65,9 @@ Those two steps are repeated until every cell has collapsed into a tile
 *tiles json*:
 
 The json file describes, for each tile:
-
 -The name of the file the image is stored in
-
 -The possible rotations of that image: a new tile is generated for each rotation. So an image with two elements in "rotations"  will generate two tiles
-
 -the weight of the tile
-  
 -the sockets of the tile: if tile A and tile B share at least one socket in a shared border (e.g. north-south), then they can be neighbours
   
 *Index bitarray*
