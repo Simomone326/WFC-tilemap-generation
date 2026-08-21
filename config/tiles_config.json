@@ -10,7 +10,7 @@
       "W": ["grass"]
     }
   },
-  "road": {
+  "straight": {
     "file": "road.JPEG",
     "rotations": [0, 90],
     "weight": 10,

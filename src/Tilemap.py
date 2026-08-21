@@ -4,10 +4,11 @@ import json
 from pathlib import Path 
 
 class Tile():
-    def __init__(self, image: Surface, name: str, sockets: dict):
+    def __init__(self, image: Surface, name: str, sockets: dict, weight):
         self.image = image
         self.name = name
         self.sockets = sockets
+        self.weight = weight
 
 class Tilemap(Object):
     def __init__(self, position, rows, cols, tile_size, base_name: str):
@@ -32,20 +33,22 @@ class Tilemap(Object):
                 surface = image.load(str(src.parent/"assets"/"tiles"/(name_dot_jpeg)))
                 tranformed_surface = transform.scale(surface, (self.tile_size, self.tile_size))
                 tranformed_surface = transform.rotate(tranformed_surface, rotation)
-                sockets = json_dict[name]["sockets"]
+                #{direction:set of sockets}. Sets instead of lists to use isdisjoint
+                sockets = {direction:set(json_dict[name]["sockets"][direction]) for direction in json_dict[name]["sockets"]}
                 self._rotate_socket(sockets, rotation)
-                self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, name, sockets)
+                weight = json_dict[name]["weight"]
+                self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, f"{name}_{rotation}", sockets, weight)
 
         for row in range(self.rows):
                     temp = []
                     for col in range(self.cols):
-                        temp.append(self.tiles_dict[base_name])
+                        temp.append(self.tiles_dict[f"{base_name}_0"])
                     self.tiles.append(temp)
 
     def _rotate_socket(self, sockets, degrees):
-        num = degrees/90
+        num = int(degrees/90)
         for i in range(num):
-            N = sockets[N]
+            N = sockets["N"]
             sockets["N"] = sockets["W"]
             sockets["W"] = sockets["S"]
             sockets["S"] = sockets["E"]

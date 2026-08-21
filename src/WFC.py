@@ -24,8 +24,8 @@ class Manager():
         self.tile_to_idx = {name: i for i, name in enumerate(self.tiles_list)}
         self.idx_to_tile = {i: name for i, name in enumerate(self.tiles_list)}
         #for efficiency, instead of a 3d array of tiles, I used a 2d array of integers, each representing a list through bitwise operations
-        self.grid = [[Index_bitarray(bitnum=len(self.tiles_config)) for i in range(cols)] for j in range(rows)]
-        self.weights = {name:self.tiles_config[name]["weight"] for name in self.tiles_config}
+        self.grid = [[Index_bitarray(bitnum=len(self.tilemap.tiles_dict)) for i in range(cols)] for j in range(rows)]
+        self.weights = {name:tilemap.tiles_dict[name].weight for name in self.tilemap.tiles_dict}
         self.weights_grid = self._init_weights_grid()
         self.neighbours = self._init_neighbours()
 
@@ -51,8 +51,25 @@ class Manager():
 
     def _init_neighbours(self):
         #I can save the neighbours using a bitarray too: {name: Index_bitarray}
-        
-    
+        neighbours = {}
+        socket_borders = {"N": "S", "S": "N", "E": "W", "W": "E"} 
+        #for each tile T, look at every other tile (T included) to see if they can share a border, one direction at a time
+        for name in self.tilemap.tiles_dict:
+            tile = self.tilemap.tiles_dict[name]
+            tile_neighbours = {}
+            for direction in tile.sockets:
+                tile_neighbours[direction] = Index_bitarray(init_as_ones=False, bitnum=len(self.tilemap.tiles_dict))
+                for other_name in self.tilemap.tiles_dict:
+                    my_sockets = tile.sockets[direction]
+                    other_tile = self.tilemap.tiles_dict[other_name]
+                    others_sockets = other_tile.sockets[socket_borders[direction]]
+                    #isdisjoint checks if two lists share at least one element
+                    if not my_sockets.isdisjoint(others_sockets) or "any" in my_sockets or "any" in others_sockets:
+                        tile_neighbours[direction].add(self.tile_to_idx[other_tile.name])
+            neighbours[name] = tile_neighbours
+
+
+        return neighbours
 
     def collapse(self, row, col, p=True):
         integer = self.grid[row][col].integer
@@ -133,7 +150,7 @@ class Manager():
     def restart(self):
         print("restarting")
         self.weights_grid = self._init_weights_grid()
-        self.grid = [[Index_bitarray(bitnum=len(self.tiles_config)) for i in range(self.cols)] for j in range(self.rows)]
+        self.grid = [[Index_bitarray(bitnum=len(self.tilemap.tiles_dict)) for i in range(self.cols)] for j in range(self.rows)]
         self.tilemap.clear()
 
     def find_min_uncollapsed(self) -> tuple:
