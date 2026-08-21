@@ -30,6 +30,7 @@ class Tilemap(Object):
         for name in names:
             for rotation in json_dict[name]["rotations"]:
                 name_dot_jpeg = json_dict[name]["file"] 
+                print(f"importing {name_dot_jpeg}")
                 surface = image.load(str(src.parent/"assets"/"tiles"/(name_dot_jpeg)))
                 tranformed_surface = transform.scale(surface, (self.tile_size, self.tile_size))
                 tranformed_surface = transform.rotate(tranformed_surface, rotation)
@@ -49,10 +50,10 @@ class Tilemap(Object):
         num = int(degrees/90)
         for i in range(num):
             N = sockets["N"]
-            sockets["N"] = sockets["W"]
-            sockets["W"] = sockets["S"]
-            sockets["S"] = sockets["E"]
-            sockets["E"] = N
+            sockets["N"] = sockets["E"]
+            sockets["E"] = sockets["S"]
+            sockets["S"] = sockets["W"]
+            sockets["W"] = N
 
     def insert_tile(self, tile_name:str, row, col):
         self.tiles[row][col] = self.tiles_dict[tile_name]

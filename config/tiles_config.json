@@ -11,7 +11,7 @@
     }
   },
   "straight": {
-    "file": "road.JPEG",
+    "file": "straight.JPEG",
     "rotations": [0, 90],
     "weight": 10,
     "sockets": {
