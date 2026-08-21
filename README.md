@@ -1,4 +1,4 @@
-# WFC-town-generation
+# WFC-tilemap-generation
 Wave function collapse (WFC) algorithm to generate a town
 
 ![WFC Simulation Demo](assets/demo.gif)
