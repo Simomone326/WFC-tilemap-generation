@@ -10,7 +10,7 @@ class Tile():
 
 
 class Tilemap(Object):
-    def __init__(self, position, rows, cols, tile_size, base_name: str = "base.JPEG"):
+    def __init__(self, position, rows, cols, tile_size, base_name: str):
         self.rows = rows
         self.cols = cols
         self.tile_size = tile_size
@@ -21,7 +21,7 @@ class Tilemap(Object):
         size = Vector2(cols*self.tile_size, rows*self.tile_size)
         image = Surface((size.x, size.y))
         super().__init__(position, size, image, True)
-
+    """
     def import_Tiles(self, base_name: str):
         src = Path(__file__).resolve().parent
         json_dict = json.loads((src.parent/"config"/"tiles_config.json").read_text())
@@ -37,6 +37,25 @@ class Tilemap(Object):
             for col in range(self.cols):
                 temp.append(self.tiles_dict[base_name])
             self.tiles.append(temp)
+    """
+    def import_Tiles(self, base_name: str):
+        src = Path(__file__).resolve().parent
+        json_dict = json.loads((src.parent/"config"/"tiles_config.json").read_text())
+        names = [name for name in json_dict]
+        for name in names:
+            for rotation in json_dict[name]["rotations"]:
+                name_dot_jpeg = json_dict[name]["file"] 
+                surface = image.load(str(src.parent/"assets"/"tiles"/(name_dot_jpeg)))
+                tranformed_surface = transform.scale(surface, (self.tile_size, self.tile_size))
+                tranformed_surface = transform.rotate(tranformed_surface, rotation)
+                self.tiles_dict[f"{name}_{rotation}"] = Tile(tranformed_surface, name)
+
+        for row in range(self.rows):
+                    temp = []
+                    for col in range(self.cols):
+                        temp.append(self.tiles_dict[base_name])
+                    self.tiles.append(temp)
+
 
     def insert_tile(self, tile_name:str, row, col):
         self.tiles[row][col] = self.tiles_dict[tile_name]
