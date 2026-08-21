@@ -8,7 +8,6 @@ class Tile():
         self.image = image
         self.name = name
 
-
 class Tilemap(Object):
     def __init__(self, position, rows, cols, tile_size, base_name: str):
         self.rows = rows
@@ -21,23 +20,7 @@ class Tilemap(Object):
         size = Vector2(cols*self.tile_size, rows*self.tile_size)
         image = Surface((size.x, size.y))
         super().__init__(position, size, image, True)
-    """
-    def import_Tiles(self, base_name: str):
-        src = Path(__file__).resolve().parent
-        json_dict = json.loads((src.parent/"config"/"tiles_config.json").read_text())
-        names_and_rotations = [(name, json_dict[name]["rotation"]) for name in json_dict]
-        for name, rot in names_and_rotations:
-            name_jpeg = json_dict[name]["file"]
-            sur = image.load(str(src.parent/"assets"/"tiles"/(name_jpeg)))
-            tranformed_sur = transform.scale(sur, (self.tile_size, self.tile_size))
-            tranformed_sur = transform.rotate(tranformed_sur, rot)
-            self.tiles_dict[name] = Tile(tranformed_sur, name)
-        for row in range(self.rows):
-            temp = []
-            for col in range(self.cols):
-                temp.append(self.tiles_dict[base_name])
-            self.tiles.append(temp)
-    """
+
     def import_Tiles(self, base_name: str):
         src = Path(__file__).resolve().parent
         json_dict = json.loads((src.parent/"config"/"tiles_config.json").read_text())
@@ -56,11 +39,10 @@ class Tilemap(Object):
                         temp.append(self.tiles_dict[base_name])
                     self.tiles.append(temp)
 
-
     def insert_tile(self, tile_name:str, row, col):
         self.tiles[row][col] = self.tiles_dict[tile_name]
-        #don't call draw_tile because the point of using blits int draw_tilemap is not blitting every single tile
-        #the approach is supposed to be calling insert_tile as many times as needed then calling draw_tileMap
+        #not calling draw_tile because the point of using blits int draw_tilemap is not blitting every single tile
+        #the approach is supposed to be calling insert_tile as many times as needed then calling draw_tileMap once
 
     def draw_tileMap(self):
         blits_list = []
