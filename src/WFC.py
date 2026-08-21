@@ -37,17 +37,6 @@ class Manager():
         entropy = -entropy
         return [[entropy for i in range(self.cols)] for j in range(self.rows)]
 
-    """def _init_neighbours(self):
-        #I can save the neighbours using a bitarray too: {name: Index_bitarray}
-        neighbours = {}
-        for name in self.tiles_config:
-            temp = {}
-            for direction in self.tiles_config[name]["neighbours"]:
-                temp[direction] = Index_bitarray(init_as_ones=False, bitnum=len(self.tiles_config))
-                for neighbour in self.tiles_config[name]["neighbours"][direction]:
-                    temp[direction].add(self.tile_to_idx[neighbour])
-            neighbours[name] = temp
-        return neighbours"""
 
     def _init_neighbours(self):
         #I can save the neighbours using a bitarray too: {name: Index_bitarray}
