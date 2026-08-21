@@ -68,7 +68,7 @@
   "house": {
     "file": "house.JPEG",
     "rotations": [0],
-    "weight": 5,
+    "weight": 3,
     "sockets": {
       "N": ["any"],
       "E": ["any"],
